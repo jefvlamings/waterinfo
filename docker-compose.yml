@@ -1,9 +1,9 @@
 services:
   homeassistant:
     image: ghcr.io/home-assistant/home-assistant:stable
-    container_name: ha-dev
+    container_name: waterinfo-ha-dev
     ports:
-      - "8123:8123"
+      - "8124:8123"
     volumes:
       - ./config:/config
       - ./custom_components:/config/custom_components

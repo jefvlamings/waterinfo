@@ -1,0 +1,14 @@
+{
+  "domain": "waterinfo",
+  "name": "Waterinfo Vlaanderen",
+  "codeowners": [
+    "@jefvlamings"
+  ],
+  "config_flow": true,
+  "documentation": "https://github.com/jefvlamings/waterinfo",
+  "issue_tracker": "https://github.com/jefvlamings/waterinfo/issues",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "requirements": [],
+  "version": "0.1.0"
+}

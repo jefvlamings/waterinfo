@@ -6,10 +6,13 @@ config/home-assistant.log.*
 config/home-assistant.log.fault
 config/home-assistant_v2.db
 config/home-assistant_v2.db-*
+config/media/
+config/www/
 
 # Python cache
 **/__pycache__/
 *.py[cod]
+.pytest_cache/
 
 # Generated packaging output
 release/

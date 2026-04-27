@@ -1,28 +1,29 @@
 # Repository Guidelines
 
 ## Project Structure & Module Organization
-- `custom_components/reolink_feed/`: Home Assistant custom integration backend.
-  - `__init__.py`: setup/unload + WebSocket command registration.
-  - `feed.py`: event listener and detection merge logic.
-  - `models.py`, `storage.py`, `const.py`: data model, persistence, constants.
-  - `frontend/reolink-feed-card.js`: bundled Lovelace card served by the integration.
+- `custom_components/waterinfo/`: Home Assistant custom integration backend.
+  - `__init__.py`: config entry setup/unload and platform forwarding.
+  - `client.py`: Waterinfo Vlaanderen client boundary.
+  - `coordinator.py`: polling and normalized update data.
+  - `sensor.py`: Home Assistant sensor platform.
+  - `const.py`: domain, display name, scan interval, and base URL constants.
   - `manifest.json`, `strings.json`, `config_flow.py`: HA integration metadata/UI.
+- `tests/`: pytest tests for the integration baseline and future behavior.
 - `config/`: Home Assistant runtime config mounted into the container (`/config`).
 - `docker-compose.yml`: local development runtime for Home Assistant.
-- `PLANS.md`: architecture and v1 scope decisions.
+- `PLANS.md`: architecture and milestone notes.
 - `README.md`: run/test/use instructions.
 
 ## Build, Test, and Development Commands
 - `docker compose up -d`: start Home Assistant for local development.
 - `docker compose restart homeassistant`: reload after backend code changes.
 - `docker compose logs -f homeassistant`: follow runtime logs and integration errors.
-- `./scripts/bump-card-resource-version.sh`: bump Lovelace resource `?v=` for `reolink-feed-card.js` after card changes.
-  - also syncs `custom_components/reolink_feed/frontend/reolink-feed-card.js` to `config/www/reolink-feed-card.js` for local dev
-- `python3 - <<'PY' ... ast.parse(...)`: quick syntax sanity check for `custom_components/reolink_feed/*.py`.
+- `python3 -m compileall custom_components/waterinfo`: quick Python syntax sanity check.
+- `pytest`: run automated tests.
 
 Required after changes:
-- After any `custom_components/reolink_feed/frontend/reolink-feed-card.js` edit, always run `./scripts/bump-card-resource-version.sh`.
-- After integration or card changes, always run `docker compose restart homeassistant`.
+- After integration changes, run `python3 -m compileall custom_components/waterinfo`.
+- After integration changes that should be validated in Home Assistant, run `docker compose restart homeassistant` and check logs.
 
 Example:
 ```bash
@@ -39,21 +40,21 @@ docker compose logs -f homeassistant
   - constants: `UPPER_SNAKE_CASE`
   - functions/variables: `snake_case`
   - classes: `PascalCase`
-- Follow Home Assistant patterns (`async_*`, config entries, websocket schemas).
+- Follow Home Assistant patterns (`async_*`, config entries, coordinator, entity platforms).
 
 ## Testing Guidelines
-- Current status: no formal automated tests yet.
-- Add tests under a future `tests/` directory, mirroring module names (for example, `tests/test_feed.py`).
-- Prioritize coverage for burst merge behavior, event transition handling (`off->on`, `on->off`), and storage round-trips.
-- For now, validate changes through container logs and manual detection triggers in HA.
+- Add tests under `tests/`, mirroring module names where useful.
+- Prioritize coverage for client parsing, coordinator refresh/error behavior, config flow, and sensor state mapping.
+- Keep fixtures small and based on saved Waterinfo response samples once endpoint behavior is known.
+- Validate runtime behavior through container logs and Home Assistant UI after meaningful integration changes.
 
 ## Commit & Pull Request Guidelines
-- This workspace may not include accessible Git history; use clear, imperative commit messages.
-- Recommended format: `type(scope): short summary` (for example, `feat(feed): add merge window dedup`).
+- Use clear, imperative commit messages.
+- Recommended format: `type(scope): short summary` (for example, `feat(sensor): expose water level measurement`).
 - PRs should include:
   - what changed and why
   - how it was tested (commands + manual steps)
-  - config/runtime impact (if any)
+  - config/runtime impact
   - screenshots only when UI behavior changes
 
 ## Security & Configuration Tips

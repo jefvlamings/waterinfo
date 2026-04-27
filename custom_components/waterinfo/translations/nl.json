@@ -1,0 +1,24 @@
+{
+  "title": "Waterinfo Vlaanderen",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Waterinfo Vlaanderen",
+        "description": "Voeg de Waterinfo Vlaanderen-integratie toe.",
+        "data": {
+          "station_no": "Stationnummer"
+        }
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Er is maar een Waterinfo Vlaanderen-instantie toegestaan."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "precipitation_15m": {
+        "name": "Neerslag 15 min"
+      }
+    }
+  }
+}
